@@ -1,108 +1,104 @@
 # Endrot
 
-A side panel for X, Instagram, YouTube, Reddit and Telegram that slides in while Claude works on a long
-task, and steps aside with a chime the moment Claude finishes or needs you. It only ever appears beside
-Claude: switch to another app, minimise Claude or close it, and the panel goes too.
+Browse your social feeds while your coding agent works.
 
-Free and open source. No account, no tracking. Windows 10 and 11.
+Endrot is a free, open-source Windows app. When your coding agent starts a long task, a panel slides in with
+X, Instagram, YouTube, Reddit or Telegram. When the agent finishes or needs you, a chime sounds and the panel
+slides away.
+
+- **Stays out of your way.** The panel appears only beside your coding agent, never over other apps.
+- **Private.** No account, no tracking, and no data sent to us.
+- **Light.** It uses very little processing power when idle, and has a light mode for older PCs.
+
+Endrot works on Windows 10 and 11, and supports one coding agent for now. See which one on the
+[website](https://yashh015.github.io/Endrot/).
 
 ## Install
 
-1. Download the installer from the [latest release](https://github.com/Yashh015/Endrot/releases/latest)
-   and run it. It installs for your Windows account only and never asks for admin rights.
-2. Follow the window that opens: pick a feed and log in, try a practice run and the pause key, then press
-   **Connect** so the app knows when Claude is working.
-3. Turn off the Claude app's own notification sound, or you'll hear two chimes.
+1. Download the installer from the [latest release](https://github.com/Yashh015/Endrot/releases/latest) and
+   run it. It does not need administrator rights.
+2. Choose a feed and log in. Use a username and password, because "Sign in with Google" does not work inside
+   apps.
+3. Press **Connect**, so Endrot knows when your coding agent is working.
 
-Log in to your feeds with a username and password: "Sign in with Google" refuses to work inside apps.
+To avoid hearing two chimes, turn off your coding agent's own notification sound.
 
-**Windows will warn you.** The installer isn't signed with a paid certificate, so Windows may say
-"Windows protected your PC". Choose **More info**, then **Run anyway**. To check your download first, see
-[Can I trust it?](#can-i-trust-it)
+**Windows may show a warning**, because the installer does not have a paid certificate. To continue, choose
+**More info**, then **Run anyway**. You can [check your download](#check-your-download) first.
 
-## Keys
+## Shortcuts
 
-| Key | Does |
+| Keys | Action |
 |---|---|
-| Ctrl+Q | Open or close the panel, in Claude |
-| Ctrl+Alt+F | Pause for focused work, and resume. The tray icon is grey while paused |
-| Ctrl + wheel, Ctrl+= / Ctrl+- | Zoom the feed; each feed remembers its own |
-| Ctrl+0 | Back to 100% |
+| Ctrl+Q | Open or close the panel while your coding agent is in front |
+| Ctrl+Alt+F | Pause or resume Endrot |
+| Ctrl+Plus, Ctrl+Minus or Ctrl+mouse wheel | Zoom the feed |
+| Ctrl+0 | Reset the zoom |
 
-The bar on the right edge is yellow when on, and short and grey when paused. Click it to open the feed.
-Drag the panel's left edge to change its width.
+You can also click the small bar on the right edge of the screen to open the feed. Drag the left edge of the
+panel to change its width.
 
-## Easy on your PC, and on Claude
+## Performance
 
-- **Claude never waits for it.** The app's three hooks run in the background.
-- **Quiet when idle.** With a feed loaded but hidden, it used about 1% of one processor core on our test PC
-  (4 cores, 12 GB).
-- **Light mode** keeps one feed instead of three, and closes it after 5 minutes out of sight. It turns on by
-  itself on PCs with less than 8 GB of memory, and you can switch it in settings. In our test the app used
-  about 160 MB with the feed closed, against 270 MB with two logged-out feeds loaded. Feeds you are logged
-  in to use more.
-- **It recovers.** A feed that crashes loads again. If the app itself fails, it writes the error to a file
-  on your PC and restarts once.
+- **It does not slow your coding agent.** The agent never waits for Endrot.
+- **It is quiet when idle.** In our test, it used about 1% of one processor core with a feed loaded but hidden.
+- **Light mode saves memory.** It keeps one feed open instead of three, and closes it after five minutes out of
+  sight. It turns on automatically on PCs with less than 8 GB of memory.
+- **It recovers from errors.** If the app fails, it saves the error on your PC and restarts once.
 
-## Can I trust it?
+## Privacy and security
 
-You don't have to take our word for it.
+- Endrot has no server. Your feeds connect directly to their own websites, as they do in a browser.
+- Your coding agent sends Endrot only one of three signals: started, finished or needs attention. Your prompts
+  and code are never included.
+- Endrot checks which window is in front. It never records your keystrokes or your screen.
+- Your passwords are never stored. Logins for X, Instagram, YouTube and Reddit are encrypted on your PC.
+  Telegram keeps its login in its own site storage, which Endrot does not encrypt.
+- Feeds cannot use your camera, microphone, location, notifications or clipboard.
 
-- **What's in the repo is what runs.** Plain JavaScript, no build step, and one runtime dependency:
-  [koffi](https://koffi.dev), which lets it ask Windows which window is in front.
-- **GitHub builds the installer** from this code, not somebody's PC, and signs a record of it. With the
-  [GitHub CLI](https://cli.github.com) you can check yours:
+### Check your download
 
-  ```
-  gh attestation verify Endrot-Setup-0.2.0.exe --repo Yashh015/Endrot
-  ```
+GitHub builds the installer from the code in this repository and signs a record of it. To check your copy, use
+the [GitHub CLI](https://cli.github.com):
 
-### What it can and can't see
+```
+gh attestation verify Endrot-Setup-0.2.0.exe --repo Yashh015/Endrot
+```
 
-- **Nothing is sent to us.** There is no server. The feeds talk to their own sites, as in your browser.
-- Claude tells the app one word on your own PC (`127.0.0.1`): `prompt`, `stop` or `attention`. Nothing about
-  your prompts or code is in it.
-- Windows tells the app which window is in front. It never reads keystrokes or the screen.
-- Your passwords are never stored. Logins for X, Instagram, YouTube and Reddit are kept encrypted, tied to
-  your Windows account. Telegram keeps its login in its own site storage, which the app does not encrypt.
-- The feeds get no camera, microphone, location, notifications or clipboard.
-- The panel only opens its five feeds and their sign-in pages. Any other link opens in your normal browser.
+### Changes to your PC
 
-### What it changes on your PC
+- **Connect** adds [three hooks](plugin/hooks/hooks.json) to your coding agent's `settings.json`, and saves a
+  copy of the original as `settings.json.bak`. **Disconnect** removes the hooks.
+- Endrot starts with Windows. You can turn this off in the settings.
+- Your settings, logins and error log are stored in `%APPDATA%\scroll-companion`.
 
-- **Connect** adds three hooks to Claude Code's `settings.json`, listed in
-  [plugin/hooks/hooks.json](plugin/hooks/hooks.json). A copy of your original is kept beside it as
-  `settings.json.bak`. **Disconnect** takes them out. A newer version of the app updates its own hooks.
-- It starts with Windows. You can switch that off in settings.
-- Its settings, logins and error log are in `%APPDATA%\scroll-companion`.
+To remove Endrot, uninstall it from Windows Settings. This also removes the hooks and your data, but keeps the
+`settings.json.bak` copy. If you added the Endrot plugin to your coding agent yourself, remove it there too.
 
-Uninstalling from Windows Settings removes all of it, including those hooks. Two things stay: the
-`settings.json.bak` copy, and the Claude Code plugin if you added it yourself. To remove the plugin, run
-`claude plugin uninstall endrot@endrot`.
+## Development
 
-## Develop
-
-Needs Windows and Node.js 22.12 or newer.
+You need Windows and Node.js 22.12 or newer.
 
 ```
 npm ci
 npm start
-npm test
-npm run smoke
 ```
 
-| Folder | Holds |
-|---|---|
-| `src/core` | The rules, free of Electron and fully tested |
-| `src/app` | The windows, feeds and Windows parts, one job per file |
-| `src/pages` | The app's own pages |
-| `plugin` | The Claude Code plugin: the three hooks |
-| `test` | Unit tests, and a smoke test that starts the real app |
-| `site` | The landing page |
+Run `npm test` for the unit tests, and `npm run smoke` to test the real app.
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) to help, [SECURITY.md](SECURITY.md) to report a security problem, and
-[docs/RELEASE.md](docs/RELEASE.md) for how releases are made.
+| Folder | Contents |
+|---|---|
+| `src/core` | The app's rules |
+| `src/app` | Windows, feeds and system features |
+| `src/pages` | The app's own pages |
+| `plugin` | The plugin for your coding agent |
+| `test` | Automated tests |
+| `site` | The website |
+
+To contribute, read [CONTRIBUTING.md](CONTRIBUTING.md). To report a security problem, read
+[SECURITY.md](SECURITY.md).
 
 ## Licence
 
-[MIT](LICENSE). Not affiliated with Anthropic, X, Instagram, YouTube, Reddit or Telegram.
+[MIT](LICENSE). Endrot is not affiliated with any coding agent, or with X, Instagram, YouTube, Reddit or
+Telegram.
