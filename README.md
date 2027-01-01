@@ -42,7 +42,7 @@ panel to change its width.
 
 - **It does not slow your coding agent.** The agent never waits for Endrot.
 - **It is quiet when idle.** In our test, it used about 1% of one processor core with a feed loaded but hidden.
-- **Light mode saves memory.** It keeps one feed open instead of three, and closes it after five minutes out of
+- **Light mode saves memory.** It keeps one feed open instead of three to five, and closes it after five minutes out of
   sight. It turns on automatically on PCs with less than 8 GB of memory.
 - **It recovers from errors.** If the app fails, it saves the error on your PC and restarts once.
 
@@ -62,7 +62,7 @@ GitHub builds the installer from the code in this repository and signs a record 
 the [GitHub CLI](https://cli.github.com):
 
 ```
-gh attestation verify Endrot-Setup-0.2.0.exe --repo Yashh015/Endrot
+gh attestation verify Endrot-Setup-0.2.1.exe --repo Yashh015/Endrot
 ```
 
 ### Changes to your PC

@@ -81,7 +81,7 @@ app.whenReady().then(() => {
   const { win } = panel
   const toPanel = (channel, data) => { if (!win.isDestroyed()) win.webContents.send(channel, data) }
   const light = () => isLight(prefs.light, os.totalmem())
-  const allowed = () => ({ ...limits(light()), ...(TEST.closeAfter && { closeAfter: TEST.closeAfter }) })
+  const allowed = () => ({ ...limits(light(), os.totalmem()), ...(TEST.closeAfter && { closeAfter: TEST.closeAfter }) })
   const views = createFeedViews({
     win, feed, dir, layout, limits: allowed(), send: toPanel, recent: prefs.recent,
     onRecent: recent => { prefs.recent = recent; save() },

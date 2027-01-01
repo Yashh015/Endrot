@@ -1,7 +1,7 @@
 {
   "name": "endrot",
   "productName": "Endrot",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "A feed panel that steps aside the moment Claude needs you",
   "author": "United Instruments",
   "license": "MIT",

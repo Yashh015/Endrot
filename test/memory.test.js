@@ -15,6 +15,13 @@ test('your own choice wins', () => {
 })
 
 test('light keeps one feed and lets it go after 5 minutes', () => {
-  assert.deepStrictEqual(limits(true), { live: 1, second: false, closeAfter: 5 * 60 * 1000 })
-  assert.deepStrictEqual(limits(false), { live: 3, second: true, closeAfter: 0 })
+  assert.deepStrictEqual(limits(true, 32 * GB), { live: 1, second: false, closeAfter: 5 * 60 * 1000 })
+})
+
+test('with memory to spare all five feeds stay open, so going back to one never loads it again', () => {
+  assert.deepStrictEqual(limits(false, 11.9 * GB), { live: 5, second: true, closeAfter: 0 })
+})
+
+test('an 8 GB PC keeps three feeds', () => {
+  assert.deepStrictEqual(limits(false, 7.8 * GB), { live: 3, second: true, closeAfter: 0 })
 })
