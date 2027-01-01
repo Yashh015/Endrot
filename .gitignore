@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.env
+# Written by versions before 0.2.0, with server details in it.
+config.json
+# Planning notes and their scratch folder stay on this PC, out of the public repo.
+docs/superpowers/
+.superpowers/

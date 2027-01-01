@@ -1,0 +1,9 @@
+{
+  "name": "endrot",
+  "displayName": "Endrot",
+  "version": "0.2.0",
+  "description": "Tells the Endrot app when Claude starts a long task, finishes, or needs you",
+  "author": { "name": "United Instruments" },
+  "license": "MIT",
+  "keywords": ["focus", "notifications", "desktop"]
+}

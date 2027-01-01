@@ -1,0 +1,12 @@
+{
+  "name": "endrot",
+  "owner": { "name": "United Instruments" },
+  "description": "Endrot: a feed panel that steps aside the moment Claude needs you",
+  "plugins": [
+    {
+      "name": "endrot",
+      "source": "./plugin",
+      "description": "Tells the Endrot app when Claude starts a long task, finishes, or needs you"
+    }
+  ]
+}

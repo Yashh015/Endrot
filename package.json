@@ -1,0 +1,61 @@
+{
+  "name": "endrot",
+  "productName": "Endrot",
+  "version": "0.2.0",
+  "description": "A feed panel that steps aside the moment Claude needs you",
+  "author": "United Instruments",
+  "license": "MIT",
+  "private": true,
+  "main": "src/main.js",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test \"test/*.test.js\"",
+    "smoke": "node test/smoke.js",
+    "dist": "electron-builder --win"
+  },
+  "build": {
+    "appId": "net.unitedinstruments.truebrainrot",
+    "files": [
+      "src/**",
+      "plugin/hooks/hooks.json",
+      "!**/*.{map,h,tsbuildinfo}",
+      "!**/*.d.{ts,cts,mts}"
+    ],
+    "electronLanguages": [
+      "en-US"
+    ],
+    "asarUnpack": [
+      "node_modules/koffi/**"
+    ],
+    "win": {
+      "target": "nsis",
+      "requestedExecutionLevel": "asInvoker"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "allowElevation": false
+    },
+    "electronFuses": {
+      "runAsNode": false,
+      "enableCookieEncryption": true,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "onlyLoadAppFromAsar": true,
+      "enableEmbeddedAsarIntegrityValidation": true,
+      "grantFileProtocolExtraPrivileges": false,
+      "loadBrowserProcessSpecificV8Snapshot": false
+    },
+    "artifactName": "Endrot-Setup-${version}.${ext}"
+  },
+  "devDependencies": {
+    "electron": "45.8.3",
+    "electron-builder": "26.18.1"
+  },
+  "dependencies": {
+    "koffi": "3.3.3"
+  }
+}

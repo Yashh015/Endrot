@@ -1,0 +1,23 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: transparent }
+  /* Not fully clear: Windows lets clicks fall through pixels that are, and the whole strip opens the feed. */
+  button { display: flex; align-items: center; justify-content: flex-end; width: 100%; height: 100%; padding: 0; border: 0; outline: 0; background: rgba(0,0,0,.01); cursor: pointer }
+  /* Paused is shorter as well as grey, so it never relies on colour alone. */
+  span { width: 4px; height: 32px; border-radius: 4px 0 0 4px; background: #8c8c8c; transition: width .12s }
+  .on span { height: 64px; background: #f2cf4a }
+  button:hover span, button:focus-visible span { width: 8px }
+  @media (prefers-reduced-motion: reduce) { span { transition: none } }
+</style>
+<button id="bar" data-do="openFeed"><span></span></button>
+<script>
+  // Buttons that only pass a click on: data-do names what they call.
+  document.querySelectorAll('[data-do]').forEach(b => b.onclick = () => companion[b.dataset.do]())
+  companion.onSettings(s => {
+    const text = `${s.state}. Open your feed (Ctrl+Q)`
+    bar.classList.toggle('on', !s.paused)
+    bar.title = text
+    bar.setAttribute('aria-label', `Endrot: ${text}`)
+  })
+</script>
